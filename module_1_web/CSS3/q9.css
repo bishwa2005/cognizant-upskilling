@@ -1,0 +1,24 @@
+.newspaper {
+  column-count: 2;
+  column-gap:   30px;
+  column-rule:  1px solid #aaaaaa;   /* dividing line between columns */
+
+  /* Optional extras */
+  text-align:  justify;
+  font-size:   0.95rem;
+  line-height: 1.7;
+}
+
+/* Prevent headings from breaking across columns */
+.newspaper h3 {
+  column-span: all;    /* span full width across both columns */
+  text-align:  center;
+  margin-bottom: 12px;
+}
+
+/* Responsive: single column on mobile */
+@media (max-width: 600px) {
+  .newspaper {
+    column-count: 1;
+  }
+}

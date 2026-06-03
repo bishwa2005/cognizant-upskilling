@@ -1,0 +1,39 @@
+/* ── Body: background image with fallback colour ── */
+body {
+  background-color: #e8f0fe;           /* fallback if image fails */
+  background-image: url("bg.jpg");
+  background-size:     cover;
+  background-position: center;
+  background-attachment: fixed;         /* parallax-like effect */
+  color: #333333;
+}
+
+/* ── HEX colour for primary text */
+h1 { color: #1F4E79; }
+
+/* ── RGBA for semi-transparent overlay */
+.hero-overlay {
+  background-color: rgba(31, 78, 121, 0.75);
+  color:            rgba(255, 255, 255, 0.95);
+  padding:          40px;
+}
+
+/* ── Linear gradient on section header */
+.section-header {
+  background: linear-gradient(135deg, #1F4E79 0%, #2E75B6 50%, #56A0D3 100%);
+  color:      #ffffff;
+  padding:    20px 30px;
+  border-radius: 6px;
+}
+
+/* ── Radial gradient for a badge/spotlight effect */
+.badge {
+  background: radial-gradient(circle, #FFD700 0%, #FFA500 70%);
+  border-radius: 50%;
+  width:  60px;
+  height: 60px;
+  display: flex;
+  align-items:     center;
+  justify-content: center;
+  font-weight: bold;
+}

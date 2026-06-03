@@ -1,0 +1,77 @@
+/* ── Flexible base layout */
+body {
+  font-family: Arial, sans-serif;
+  margin:  0;
+  padding: 0;
+  font-size: 16px;
+}
+
+/* ── Default (Desktop) nav: horizontal */
+nav ul {
+  list-style: none;
+  display:    flex;
+  gap:        20px;
+  padding:    10px 20px;
+  background: #1F4E79;
+}
+nav ul li a { color: #fff; text-decoration: none; }
+
+/* ── Event grid: 3 columns on desktop */
+.event-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:   20px;
+  width: 90%;
+  margin: 0 auto;
+}
+
+.hero-image {
+  width:  100%;
+  height: auto;
+}
+
+/* ══════════════════════════════════════════════════════
+   TABLET — screens narrower than 768px
+══════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* Stack nav links vertically */
+  nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+  nav ul li {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding: 10px 20px;
+  }
+
+  /* 2-column grid on tablet */
+  .event-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  h1 { font-size: 1.8rem; }
+  h2 { font-size: 1.4rem; }
+}
+
+/* ══════════════════════════════════════════════════════
+   MOBILE — screens narrower than 480px
+══════════════════════════════════════════════════════ */
+@media (max-width: 480px) {
+
+  /* Single column on mobile */
+  .event-grid {
+    grid-template-columns: 1fr;
+    width: 95%;
+  }
+
+  img { max-width: 100%; height: auto; }
+
+  body  { font-size: 14px; }
+  h1    { font-size: 1.4rem; }
+}
+
+/* ── Fluid units */
+.container { width: 90vw; max-width: 1200px; margin: 0 auto; }
+.full-height { min-height: 100vh; }
+

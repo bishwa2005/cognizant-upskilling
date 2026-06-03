@@ -1,0 +1,47 @@
+/* ── Core table styles */
+table {
+  width:           100%;
+  border-collapse: collapse;     /* removes double borders */
+  margin:          20px 0;
+  font-family:     Arial, sans-serif;
+  font-size:       0.95rem;
+  box-shadow:      0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ── Header row */
+th {
+  background-color: #1F4E79;
+  color:            #ffffff;
+  padding:          12px 16px;
+  text-align:       center;
+  font-weight:      700;
+  border:           1px solid #17375e;
+}
+
+/* ── Data cells */
+td {
+  padding:    10px 16px;
+  text-align: center;
+  border:     1px solid #dee2e6;
+  color:      #333333;
+}
+
+/* ── Zebra striping */
+tr:nth-child(even) {
+  background-color: #f2f7fc;
+}
+
+/* ── Hover highlight */
+tr:hover {
+  background-color: #deeaf1;
+  transition:       background-color 0.2s ease;
+}
+
+/* ── Table caption */
+caption {
+  caption-side:  top;
+  font-weight:   bold;
+  font-size:     1.1rem;
+  margin-bottom: 10px;
+  color:         #1F4E79;
+}

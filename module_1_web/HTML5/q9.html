@@ -1,0 +1,51 @@
+<button onclick="findNearbyEvents()">Find Nearby Events</button>
+<p id="locationOutput">Click the button to find events near you.</p>
+
+<script>
+function findNearbyEvents() {
+  const output = document.getElementById("locationOutput");
+
+  if (!navigator.geolocation) {
+    output.textContent = "Geolocation is not supported by your browser.";
+    output.style.color = "red";
+    return;
+  }
+
+  output.textContent = "Locating you...";
+
+  const options = {
+    enableHighAccuracy: true,   // use GPS if available
+    timeout:            10000,  // wait max 10 seconds
+    maximumAge:         0       // no cached position
+  };
+
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      const lat = position.coords.latitude.toFixed(4);
+      const lng = position.coords.longitude.toFixed(4);
+      const acc = position.coords.accuracy.toFixed(0);
+      output.style.color = "green";
+      output.textContent =
+        `Your location: Lat ${lat}, Lng ${lng} (±${acc}m). Searching for events...`;
+      // TODO: pass lat/lng to a real API to fetch nearby events
+    },
+    function (error) {
+      output.style.color = "red";
+      switch (error.code) {
+        case error.PERMISSION_DENIED:
+          output.textContent = "Location access denied. Please allow it in browser settings.";
+          break;
+        case error.POSITION_UNAVAILABLE:
+          output.textContent = "Location information is unavailable.";
+          break;
+        case error.TIMEOUT:
+          output.textContent = "Location request timed out. Try again.";
+          break;
+        default:
+          output.textContent = "An unknown error occurred.";
+      }
+    },
+    options
+  );
+}
+</script>

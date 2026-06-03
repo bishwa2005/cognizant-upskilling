@@ -1,0 +1,54 @@
+<form id="feedbackForm">
+
+  <label>Phone Number
+    <input type="tel" id="phone" placeholder="10-digit number"
+      onblur="validatePhone(this)">
+  </label>
+  <span id="phoneError" style="color:red;"></span>
+
+  <label>Select Event
+    <select id="eventSelect" onchange="showFee(this)">
+      <option value="">-- Choose --</option>
+      <option value="0">Music Night (Free)</option>
+      <option value="200">Tech Workshop (₹200)</option>
+      <option value="150">Yoga Session (₹150)</option>
+    </select>
+  </label>
+  <p id="feeDisplay"></p>
+
+  <label>Feedback
+    <textarea id="feedback" onkeyup="countChars(this)" maxlength="200"
+      placeholder="Write your feedback..."></textarea>
+  </label>
+  <small id="charCount">0 / 200 characters</small>
+
+  <img src="event.jpg" id="eventImg" style="width:200px;cursor:pointer"
+    ondblclick="enlargeImg(this)" alt="Event photo">
+
+  <button type="submit" onclick="confirmSubmit(event)">Submit Feedback</button>
+</form>
+
+<script>
+function validatePhone(input) {
+  const err = document.getElementById("phoneError");
+  err.textContent = /^\d{10}$/.test(input.value)
+    ? "" : "Please enter a valid 10-digit phone number.";
+}
+function showFee(select) {
+  const fee = select.value;
+  const disp = document.getElementById("feeDisplay");
+  disp.textContent = fee === "0"
+    ? "This event is FREE!" : `Event fee: ₹${fee}`;
+}
+function countChars(ta) {
+  document.getElementById("charCount").textContent =
+    `${ta.value.length} / 200 characters`;
+}
+function enlargeImg(img) {
+  img.style.width = img.style.width === "400px" ? "200px" : "400px";
+}
+function confirmSubmit(e) {
+  e.preventDefault();
+  alert("Thank you for your feedback!");
+}
+</script>

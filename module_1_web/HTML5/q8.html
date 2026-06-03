@@ -1,0 +1,43 @@
+  <select id="prefEvent" onchange="savePreference(this)">
+    <option value="">-- Choose --</option>
+    <option value="Music">Music</option>
+    <option value="Tech">Tech</option>
+    <option value="Wellness">Wellness</option>
+  </select>
+</label>
+
+<p>Your saved preference: <strong id="savedPref">None</strong></p>
+<button onclick="clearPreferences()">Clear Preferences</button>
+
+<script>
+
+// Save to localStorage when user selects an event type
+function savePreference(select) {
+  localStorage.setItem("preferredEvent", select.value);
+  sessionStorage.setItem("sessionEvent", select.value);
+  document.getElementById("savedPref").textContent = select.value;
+  console.log("Saved to localStorage:", select.value);
+}
+
+// On page load: retrieve and pre-select saved preference
+window.onload = function () {
+  const saved = localStorage.getItem("preferredEvent");
+  if (saved) {
+    const select = document.getElementById("prefEvent");
+    select.value = saved;
+    document.getElementById("savedPref").textContent = saved;
+    console.log("Loaded from localStorage:", saved);
+  }
+};
+
+// Clear both storages
+function clearPreferences() {
+  localStorage.clear();
+  sessionStorage.clear();
+  document.getElementById("prefEvent").value = "";
+  document.getElementById("savedPref").textContent = "None";
+  console.log("Preferences cleared.");
+}
+
+</script>
+

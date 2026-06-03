@@ -1,0 +1,29 @@
+<body onbeforeunload="return warnLeave()">
+
+  <h2>Event Promo Video</h2>
+  <p id="videoStatus" style="color:gray;">Loading video...</p>
+
+  <video id="promoVideo" width="640" controls
+    oncanplay="videoReady()"
+    onplay="console.log('Video started playing')"
+    onpause="console.log('Video paused')"
+    onended="console.log('Video ended')"
+  >
+    <source src="community_promo.mp4" type="video/mp4">
+    <source src="community_promo.webm" type="video/webm">
+    Your browser does not support the video element.
+  </video>
+
+  <script>
+  function videoReady() {
+    document.getElementById("videoStatus").textContent =
+      "Video is ready to play!";
+    document.getElementById("videoStatus").style.color = "green";
+  }
+
+  function warnLeave() {
+    return "You have an unfinished registration form. Are you sure you want to leave?";
+  }
+  </script>
+
+</body>
